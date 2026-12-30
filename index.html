@@ -935,6 +935,7 @@ footer{background:var(--navy3);color:#a9bed6;padding:64px 0 0}
         <li><a href="#process">Our Process</a></li>
         <li><a href="#gallery">Factory Gallery</a></li>
         <li><a href="#faq">FAQ</a></li>
+        <li><a href="./admin.html">Admin</a></li>
       </ul>
     </div>
     <div>
@@ -984,6 +985,7 @@ footer{background:var(--navy3);color:#a9bed6;padding:64px 0 0}
 (function(){
   "use strict";
   var WHATSAPP_NUMBER = "8801700000000"; // Demo number — replace with the client's WhatsApp number.
+  try{var _admSet=JSON.parse(localStorage.getItem("adm_buyinghouse_settings")||"null");if(_admSet&&_admSet.wa)WHATSAPP_NUMBER=String(_admSet.wa).replace(/\D/g,"");}catch(e){}
 
   /* Mobile menu */
   var burger = document.getElementById('burger');
@@ -1128,6 +1130,7 @@ footer{background:var(--navy3);color:#a9bed6;padding:64px 0 0}
       delivery ? 'Needed delivery: ' + delivery : null,
       details ? 'Details: ' + details : null
     ].filter(Boolean);
+    try{var _inq=JSON.parse(localStorage.getItem('adm_buyinghouse_orders')||'[]');_inq.push({name:name,company:company,country:country,email:email,category:category,qty:qty,target:target,delivery:delivery,detail:details,phone:email,status:'new',time:new Date().toLocaleString()});localStorage.setItem('adm_buyinghouse_orders',JSON.stringify(_inq));}catch(e){}
     var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
     msg.className = 'form-msg ok';
     msg.textContent = 'Opening WhatsApp with your enquiry ready to send. If it does not open, please email sourcing@novaapparel.com.bd.';
