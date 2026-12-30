@@ -23,7 +23,7 @@ small{color:#9db4cc}#login{max-width:380px;margin:12vh auto;padding:20px}
 <header><b>Nova Apparel Sourcing — Admin</b><span class="row"><a href="./index.html">← View site</a><button class="btn2" onclick="logout()">Logout</button></span></header>
 <nav id="tabs"></nav><main id="view"></main></div>
 <script>
-var CFG={"slug":"buyinghouse","biz":"Nova Apparel Sourcing Ltd.","itemLabel":"Styles / Products","orderLabel":"Buyer Inquiries",
+var CFG={"mode": "inquiry", "slug":"buyinghouse","biz":"Nova Apparel Sourcing Ltd.","itemLabel":"Styles / Products","orderLabel":"Buyer Inquiries",
 "seed":[["Men's Basic T-Shirt — 160 GSM Cotton",1.85,"Knitwear",500,"45 days"],["Men's Polo Shirt — Pique",3.20,"Knitwear",500,"45 days"],["Women's Woven Blouse",4.10,"Woven Garments",800,"55 days"],["Men's Denim Jeans — 12 oz",6.50,"Denim",1000,"60 days"],["Acrylic Sweater — 7 GG",5.40,"Sweaters",500,"60 days"],["Kids' T-Shirt Set",2.30,"Kids & Babywear",1000,"45 days"],["Padded Jacket — Polyester",9.80,"Outerwear & Workwear",500,"65 days"]]},
 K='adm_'+CFG.slug+'_';
 function load(k,d){try{var v=localStorage.getItem(K+k);return v?JSON.parse(v):d}catch(e){return d}}
@@ -60,4 +60,6 @@ function changePin(){var p=document.getElementById('newpin').value;if(p.length<4
 function exportJson(){var blob=new Blob([JSON.stringify({items:items,orders:orders,settings:settings},null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=CFG.slug+'-admin-backup.json';a.click()}
 function importJson(inp){var f=inp.files[0];if(!f)return;f.text().then(function(t){try{var d=JSON.parse(t);if(d.items){items=d.items;save('items',items)}if(d.orders){orders=d.orders;save('orders',orders)}if(d.settings){settings=d.settings;save('settings',settings)}render();alert('Imported')}catch(e){alert('Invalid file')}})}
 if(sessionStorage.getItem(K+'auth'))show();
-</script></body></html>
+</script><script src="core-cms.js"></script>
+<script src="core-cms-admin.js"></script>
+</body></html>
